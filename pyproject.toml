@@ -20,6 +20,7 @@ dev = [
 ]
 
 [project.scripts]
+version = "vetlog_emailer.main:version_check"
 
 
 [build-system]
