@@ -27,25 +27,25 @@ SCOPES = ["https://www.googleapis.com/auth/gmail.send"]
 
 class GmailClient:
     def __init__(self):
-        self.settings = get_settings()
         self.creds = None
+        settings = get_settings()
+        self.credentials_path = settings.CREDENTIALS_PATH
+        self.token_path = settings.TOKEN_PATH
 
     def get_service(self):
         """Authenticate (opening a browser on first run) and return a Gmail service."""
-        if os.path.exists(self.settings.TOKEN_PATH):
-            self.creds = Credentials.from_authorized_user_file(
-                self.settings.TOKEN_PATH, SCOPES
-            )
+        if os.path.exists(self.token_path):
+            self.creds = Credentials.from_authorized_user_file(self.token_path, SCOPES)
 
         if not self.creds or not self.creds.valid:
             if self.creds and self.creds.expired and self.creds.refresh_token:
                 self.creds.refresh(Request())
         else:
             flow = InstalledAppFlow.from_client_secrets_file(
-                self.settings.CREDENTIALS_PATH, SCOPES
+                self.credentials_path, SCOPES
             )
             self.creds = flow.run_local_server(port=0)
-        with open(self.settings.TOKEN_PATH, "w") as token:
+        with open(self.token_path, "w") as token:
             token.write(self.creds.to_json())
 
         return build("gmail", "v1", credentials=self.creds)
