@@ -61,7 +61,7 @@ uv run ruff check --fix
 
 
 **References**
-[https://developers.google.com/workspace/gmail/api/quickstart/java](https://developers.google.com/workspace/gmail/api/quickstart/python)
+[https://developers.google.com/workspace/gmail/api/quickstart/python](https://developers.google.com/workspace/gmail/api/quickstart/python)
 
 **Notes**
 - Be sure to copy your `credentials.json` to the right directory
