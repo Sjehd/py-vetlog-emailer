@@ -39,8 +39,9 @@ def get_service():
     return build("gmail", "v1", credentials=creds)
 
 
-def build_message(to, subject, body, sender="me", cc=None, bcc=None,
-                  attachments=None, html=False):
+def build_message(
+    to, subject, body, sender="me", cc=None, bcc=None, attachments=None, html=False
+):
     """Build a base64url-encoded message payload for the Gmail API."""
     msg = EmailMessage()
     msg["To"] = ", ".join(to)
@@ -92,7 +93,9 @@ def main():
     parser = argparse.ArgumentParser(description="Send an email via the Gmail API.")
     parser.add_argument("--to", nargs="+", required=True, help="Recipient address(es)")
     parser.add_argument("--subject", required=True)
-    parser.add_argument("--body", required=True, help="Email body text (or HTML with --html)")
+    parser.add_argument(
+        "--body", required=True, help="Email body text (or HTML with --html)"
+    )
     parser.add_argument("--cc", nargs="*", help="CC address(es)")
     parser.add_argument("--bcc", nargs="*", help="BCC address(es)")
     parser.add_argument("--attach", nargs="*", help="File path(s) to attach")
