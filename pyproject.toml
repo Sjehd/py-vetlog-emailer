@@ -21,6 +21,7 @@ dev = [
 
 [project.scripts]
 version = "vetlog_emailer.main:version_check"
+send = "vetlog_emailer.main:send_email_cli"
 
 
 [build-system]

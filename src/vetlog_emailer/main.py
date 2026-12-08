@@ -19,8 +19,8 @@ from googleapiclient.errors import HttpError
 
 # Only permission to send mail; nothing else.
 SCOPES = ["https://www.googleapis.com/auth/gmail.send"]
-CREDENTIALS_FILE = "credentials.json"
-TOKEN_FILE = "token.json"
+CREDENTIALS_FILE = "/home/josdem/Temporal/credentials.json"
+TOKEN_FILE = "/home/josdem/Temporal/token.json"
 
 logger = Logger(__name__)
 
@@ -93,7 +93,7 @@ def send_email(to, subject, body, **kwargs):
         raise
 
 
-def main():
+def send_email_cli():
     parser = argparse.ArgumentParser(description="Send an email via the Gmail API.")
     parser.add_argument("--to", nargs="+", required=True, help="Recipient address(es)")
     parser.add_argument("--subject", required=True)
