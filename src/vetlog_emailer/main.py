@@ -19,7 +19,7 @@ from googleapiclient.errors import HttpError
 
 # Only permission to send mail; nothing else.
 SCOPES = ["https://www.googleapis.com/auth/gmail.send"]
-CREDENTIALS_FILE = "/home/josdem/temporal/credentials.json"
+CREDENTIALS_FILE = "/home/josdem/temporal/py-credentials.json"
 TOKEN_FILE = "/home/josdem/temporal/token.json"
 
 logger = Logger(__name__)
