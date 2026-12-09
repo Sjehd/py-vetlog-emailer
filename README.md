@@ -29,8 +29,14 @@ uv run version
 **Run**
 
 ```sh
-# Send email
-uv run send --to "someone@email.com" --subject "Hello" --body "Hi There"
+# Send email 
+uv run send --body "Hi There"
+
+# Send email with attachment
+uv run send --body "Hi There" --attach {FILE_NAME}
+
+Where:
+{FILE_NAME} is the file attached in the email body
 ```
 
 **Test**
