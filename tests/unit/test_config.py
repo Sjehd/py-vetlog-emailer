@@ -28,6 +28,8 @@ def mock_env_vars():
         {
             "CREDENTIALS_PATH": "/tmp/credentials.json",
             "TOKEN_PATH": "/tmp/token.json",
+            "EMAIL_TO": "to@email.com",
+            "EMAIL_CC": "cc@email.com",
         },
     ):
         yield
@@ -37,6 +39,8 @@ def test_settings_loads_from_env(mock_env_vars):
     settings = Settings()
     assert settings.CREDENTIALS_PATH == "/tmp/credentials.json"
     assert settings.TOKEN_PATH == "/tmp/token.json"
+    assert settings.EMAIL_TO == "to@email.com"
+    assert settings.EMAIL_CC == "cc@email.com"
 
 
 @pytest.fixture

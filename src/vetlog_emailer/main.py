@@ -19,20 +19,14 @@ from .shared.logger import Logger
 logger = Logger(__name__)
 
 
-def build_message(
-    to, subject, body, sender="me", cc=None, bcc=None, attachments=None, html=False
-):
+def build_message(subject, body, attachments=None, html=False):
     """Build a base64url-encoded message payload for the Gmail API."""
     settings = get_settings()
     msg = EmailMessage()
     msg["To"] = settings.EMAIL_TO
+    msg["Cc"] = settings.EMAIL_CC
     msg["Subject"] = subject
-    if sender != "me":
-        msg["From"] = sender
-    if cc:
-        msg["Cc"] = ", ".join(cc)
-    if bcc:
-        msg["Bcc"] = ", ".join(bcc)
+    msg["From"] = "me"
 
     if html:
         msg.set_content("This email requires an HTML-capable client.")
@@ -77,8 +71,6 @@ def send_email_cli():
     parser.add_argument(
         "--body", required=True, help="Email body text (or HTML with --html)"
     )
-    parser.add_argument("--cc", nargs="*", help="CC address(es)")
-    parser.add_argument("--bcc", nargs="*", help="BCC address(es)")
     parser.add_argument("--attach", nargs="*", help="File path(s) to attach")
     parser.add_argument("--html", action="store_true", help="Treat the body as HTML")
     args = parser.parse_args()
@@ -86,8 +78,6 @@ def send_email_cli():
     send_email(
         args.subject,
         args.body,
-        cc=args.cc,
-        bcc=args.bcc,
         attachments=args.attach,
         html=args.html,
     )

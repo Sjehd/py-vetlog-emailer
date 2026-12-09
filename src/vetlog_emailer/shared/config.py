@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     CREDENTIALS_PATH: str
     TOKEN_PATH: str
     EMAIL_TO: str
+    EMAIL_CC: str
 
     model_config = SettingsConfigDict(
         env_file=".env",
