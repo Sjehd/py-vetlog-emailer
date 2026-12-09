@@ -36,7 +36,7 @@ def client_and_paths(tmp_path, monkeypatch):
 
 
 def test_get_service_reuses_valid_cached_credentials(client_and_paths, monkeypatch):
-    client, credentials_path, token_path = client_and_paths
+    client, _credentials_path, token_path = client_and_paths
     token_path.write_text("cached token", encoding="utf-8")
     credentials = Mock(valid=True)
     service = object()
