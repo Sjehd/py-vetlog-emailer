@@ -19,13 +19,13 @@ from .shared.logger import Logger
 logger = Logger(__name__)
 
 
-def build_message(subject, body, attachments=None, html=False):
+def build_message(body, attachments=None, html=False):
     """Build a base64url-encoded message payload for the Gmail API."""
     settings = get_settings()
     msg = EmailMessage()
     msg["To"] = settings.EMAIL_TO
     msg["Cc"] = settings.EMAIL_CC
-    msg["Subject"] = subject
+    msg["Subject"] = settings.EMAIL_SUBJECT
     msg["From"] = "me"
 
     if html:
@@ -55,7 +55,7 @@ def send_email(to, subject, body, **kwargs):
     """Send an email and return the Gmail API response."""
     gmail_client = GmailClient()
     service = gmail_client.get_service()
-    message = build_message(to, subject, body, **kwargs)
+    message = build_message(body, **kwargs)
     try:
         sent = service.users().messages().send(userId="me", body=message).execute()
         print(f"Message sent. ID: {sent['id']}")
@@ -67,7 +67,6 @@ def send_email(to, subject, body, **kwargs):
 
 def send_email_cli():
     parser = argparse.ArgumentParser(description="Send an email via the Gmail API.")
-    parser.add_argument("--subject", required=True)
     parser.add_argument(
         "--body", required=True, help="Email body text (or HTML with --html)"
     )
