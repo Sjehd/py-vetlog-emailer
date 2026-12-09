@@ -20,6 +20,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     CREDENTIALS_PATH: str
     TOKEN_PATH: str
+    EMAIL_TO: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

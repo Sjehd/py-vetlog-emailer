@@ -12,6 +12,7 @@ from email.message import EmailMessage
 from googleapiclient.errors import HttpError
 
 from . import __project__, __version__
+from .shared.config import get_settings
 from .shared.gmail_client import GmailClient
 from .shared.logger import Logger
 
@@ -22,8 +23,9 @@ def build_message(
     to, subject, body, sender="me", cc=None, bcc=None, attachments=None, html=False
 ):
     """Build a base64url-encoded message payload for the Gmail API."""
+    settings = get_settings()
     msg = EmailMessage()
-    msg["To"] = ", ".join(to)
+    msg["To"] = settings.EMAIL_TO
     msg["Subject"] = subject
     if sender != "me":
         msg["From"] = sender
@@ -71,7 +73,6 @@ def send_email(to, subject, body, **kwargs):
 
 def send_email_cli():
     parser = argparse.ArgumentParser(description="Send an email via the Gmail API.")
-    parser.add_argument("--to", nargs="+", required=True, help="Recipient address(es)")
     parser.add_argument("--subject", required=True)
     parser.add_argument(
         "--body", required=True, help="Email body text (or HTML with --html)"
@@ -83,7 +84,6 @@ def send_email_cli():
     args = parser.parse_args()
 
     send_email(
-        args.to,
         args.subject,
         args.body,
         cc=args.cc,
