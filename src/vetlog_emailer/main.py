@@ -19,7 +19,7 @@ from .shared.logger import Logger
 logger = Logger(__name__)
 
 
-def build_message(body, attachments=None, html=False):
+def build_message(body, attachments=None):
     """Build a base64url-encoded message payload for the Gmail API."""
     settings = get_settings()
     msg = EmailMessage()
@@ -27,12 +27,7 @@ def build_message(body, attachments=None, html=False):
     msg["Cc"] = settings.EMAIL_CC
     msg["Subject"] = settings.EMAIL_SUBJECT
     msg["From"] = "me"
-
-    if html:
-        msg.set_content("This email requires an HTML-capable client.")
-        msg.add_alternative(body, subtype="html")
-    else:
-        msg.set_content(body)
+    msg.set_content(body)
 
     for path in attachments or []:
         ctype, encoding = mimetypes.guess_type(path)
@@ -51,7 +46,7 @@ def build_message(body, attachments=None, html=False):
     return {"raw": raw}
 
 
-def send_email(to, subject, body, **kwargs):
+def send_email(body, **kwargs):
     """Send an email and return the Gmail API response."""
     gmail_client = GmailClient()
     service = gmail_client.get_service()
@@ -67,18 +62,13 @@ def send_email(to, subject, body, **kwargs):
 
 def send_email_cli():
     parser = argparse.ArgumentParser(description="Send an email via the Gmail API.")
-    parser.add_argument(
-        "--body", required=True, help="Email body text (or HTML with --html)"
-    )
+    parser.add_argument("--body", required=True, help="Email body text")
     parser.add_argument("--attach", nargs="*", help="File path(s) to attach")
-    parser.add_argument("--html", action="store_true", help="Treat the body as HTML")
     args = parser.parse_args()
 
     send_email(
-        args.subject,
         args.body,
         attachments=args.attach,
-        html=args.html,
     )
 
 
